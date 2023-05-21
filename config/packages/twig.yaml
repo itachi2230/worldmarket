@@ -1,0 +1,14 @@
+twig:
+    default_path: "%kernel.project_dir%/templates"
+    globals:
+        lien: "http://127.0.0.1:8585/public/"
+        titreSite: "Sukukura"
+        tel1: "(+223) 00 00 00 00"
+        lienF: ""
+        lienT: ""
+        lienI: ""
+        mail1: "support@dyalon.com"
+
+when@test:
+    twig:
+        strict_variables: true
