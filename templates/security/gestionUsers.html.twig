@@ -1,0 +1,62 @@
+{% extends 'basev.html.twig' %}
+{% block body %}
+	<div class=" style2 col-xs-12 text-center bg-dark" style="margin-top:1em; padding-top:3em;padding-bottom:9em;">
+		<h2 style="color:white;margin:2em;">
+			<i class="lni lni-user"></i>
+			ADMIN-Utilisateurs</h2>
+		<form action="" class="form text-center" method="POST">
+			<div class="row" style="margin-bottom:2em;margin-left:2em;">
+				<div class=" col-3">
+					<select name="selection" class="form-control">
+						<option selected value="numero">par numero</option>
+						<option value="nom">par nom</option>
+						<option value="prenom">par prenom</option>
+					</select>
+				</div>
+				<div class="form-group col-7">
+					<input class="form-control" name='numero' placeholder="........" type="text" required/>
+				</div>
+				<div class="col-1">
+					<button type="submit" class="btn btn-lg btn-info lni lni-search">
+						rechercher</button>
+				</div>
+				<div class="col-1">
+					<a href="{{path('admin_client')}}" class="btn btn-lg btn-info lni">
+						Tout afficher</a>
+				</div>
+			</div>
+
+		</form>
+	</a>
+	<table class="table text-light">
+		<thead>
+			<tr>
+				<td>Prenom</td>
+				<td>Nom</td>
+				<td>Adresse</td>
+				<td>Numero/email</td>
+				<td>Date d'inscription</td>
+				<td>Action</td>
+			</tr>
+		</thead>
+		<tbody>
+			{% for client in clients %}
+				<tr>
+					<td>{{client.prenom}}</td>
+					<td>{{client.nom}}</td>
+					<td>{{client.adresse}}</td>
+					<td>{{client.username}}<br>{{client.email}}</td>
+					<td>{{client.createdAt|date}}</td>
+					<td>
+						<a href="{{path('admin_facture2',{selection:'user',ui:client.id})}}" class='btn btn-light'>Commandes</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="6">Aucun correspondance.</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	<div style="margin-top:3em;"></div>
+</div>{% endblock %}

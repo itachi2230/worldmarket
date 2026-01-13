@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pub
+{% endblock %}
+
+{% block body %}
+	<h1>Pub</h1>
+
+	<table class="table">
+		<tbody>
+			<tr>
+				<th>Id</th>
+				<td>{{ pub.id }}</td>
+			</tr>
+			<tr>
+				<th>Lien</th>
+				<td>{{ pub.lien }}</td>
+			</tr>
+			<tr>
+				<th>CreatedAt</th>
+				<td>{{ pub.createdAt ? pub.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+			</tr>
+			<tr>
+				<th>Info</th>
+				<td>{{ pub.info }}</td>
+			</tr>
+			<tr>
+				<th>statut</th>
+				<td>{{ pub.actif }}</td>
+			</tr>
+		</tbody>
+	</table>
+	<img src="" alt="">
+	<div class="text-center">
+		{% if pub.image != null %}
+			<img src="{{images_dir}}/{{pub.image.nom}}" class="img img-fluid col-md-5" alt="">
+		{% endif %}
+	</div>
+	<a href="{{ path('app_pub_index') }}" style="margin:0.5em;" class="btn btn-dark">retour</a>
+
+	{{ include('pub/_delete_form.html.twig') }}
+{% endblock %}

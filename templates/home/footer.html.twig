@@ -1,0 +1,190 @@
+<!-- Start Footer Area -->
+<footer
+	class="footer">
+	<!-- Start Footer Top -->
+	<div class="footer-top">
+		<div class="container">
+			<div class="inner-content">
+				<div class="row">
+					<div class="col-lg-3 col-md-4 col-12">
+						<div class="footer-logo">
+							<a href="{{path('app_home')}}">
+								<img src="{{lien}}assets/images/logo/logofoot.png" alt="#">
+							</a>
+							{% if app.user and app.user.type == 'A' %}
+								<a href="{{path('app_admin')}}" class="btn-light">
+									--Dashboard--</a>
+							{% endif %}
+						</div>
+					</div>
+					{# <div class="col-lg-9 col-md-8 col-12">
+																																																																																																																																																																																																																																																																																																															<div class="footer-newsletter">
+																																																																																																																																																																																																																																																																																																																<h4 class="title">
+																																																																																																																																																																																																																																																																																																																	Subscribe to our Newsletter
+																																																																																																																																																																																																																																																																																																																	<span>Get all the latest information, Sales and Offers.</span>
+																																																																																																																																																																																																																																																																																																																</h4>
+																																																																																																																																																																																																																																																																																																																<div class="newsletter-form-head">
+																																																																																																																																																																																																																																																																																																																	<form action="#" method="get" target="_blank" class="newsletter-form">
+																																																																																																																																																																																																																																																																																																																		<input name="EMAIL" placeholder="Email address here..." type="email">
+																																																																																																																																																																																																																																																																																																																		<div class="button">
+																																																																																																																																																																																																																																																																																																																			<button class="btn">Subscribe<span class="dir-part"></span>
+																																																																																																																																																																																																																																																																																																																			</button>
+																																																																																																																																																																																																																																																																																																																		</div>
+																																																																																																																																																																																																																																																																																																																	</form>
+																																																																																																																																																																																																																																																																																																																</div>
+																																																																																																																																																																																																																																																																																																															</div>
+																																																																																																																																																																																																																																																																																																														</div> #}
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Footer Top -->
+	<!-- Start Footer Middle -->
+	<div class="footer-middle">
+		<div class="container">
+			<div class="bottom-inner">
+				<div class="row">
+					<div
+						class="col-lg-3 col-md-6 col-12">
+						<!-- Single Widget -->
+						<div class="single-footer f-contact">
+							<h3>Contacts</h3>
+							<p class="phone">Phone:
+								{{tel1}}</p>
+							<ul>
+								<li>
+									<span>Lundi-Vendredi:
+									</span>
+									9H - 18H</li>
+								<li>
+									<span>Samedi-Dimanche:
+									</span>
+									10H - 16H</li>
+							</ul>
+							<p class="mail">
+								<a href="mailto:{{mail1}}">{{mail1}}</a>
+							</p>
+						</div>
+						<!-- End Single Widget -->
+					</div>
+					<div
+						class="col-lg-3 col-md-6 col-12">
+						<!-- Single Widget -->
+						<div class="single-footer our-app">
+							<h3>Nos Applications mobiles</h3>
+							<ul class="app-btn">
+								<li>
+									<a href="javascript:void(0)">
+										<i class="lni lni-apple"></i>
+										<span class="small-title">Bientot disponible</span>
+										<span class="big-title">App Store</span>
+									</a>
+								</li>
+								<li>
+									<a href="javascript:void(0)">
+										<i class="lni lni-play-store"></i>
+										<span class="small-title">Bientot disponible</span>
+										<span class="big-title">Google Play</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+						<!-- End Single Widget -->
+					</div>
+					<div
+						class="col-lg-3 col-md-6 col-12">
+						<!-- Single Widget -->
+						<div class="single-footer f-link">
+							<h3>Informations</h3>
+							<ul>
+								{% if app.user %}
+									<li>
+										<a class="" href="{{path('app_profile')}}">Mon compte</a>
+									</li>
+								{% else %}
+									<li>
+										<a class="" href="{{path('app_login')}}">Se connecter</a>
+									</li>
+
+								{% endif %}
+
+								<li>
+									<a class="" href="{{path('app_terme')}}">Termes et conditions</a>
+								</li>
+								<li>
+									<a class="" href="{{path('app_politique')}}">Politique de confidentialité</a>
+								</li>
+								<li>
+									<a class="" href="{{path('app_about')}}">A propos de nous</a>
+								</li>
+								<li>
+									<a class="" href="{{path('app_contact')}}">Contact</a>
+								</li>
+								<li>
+									<a class="" href="{{path('app_faq')}}">FAQS</a>
+								</li>
+							</ul>
+						</div>
+						<!-- End Single Widget -->
+					</div>
+					<div
+						class="col-lg-3 col-md-6 col-12">
+						<!-- Single Widget -->
+						<div class="single-footer f-link">
+							<h3>Catégories</h3>
+							<ul>
+								<li><a href="javascript:void(0)">Computers & Accessories</a></li>
+								<li><a href="javascript:void(0)">Smartphones & Tablets</a></li>
+								<li><a href="javascript:void(0)">TV, Video & Audio</a></li>
+							</ul>
+						</div>
+						<!-- End Single Widget -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Footer Middle -->
+	<!-- Start Footer Bottom -->
+	<div class="footer-bottom">
+		<div class="container">
+			<div class="inner-content">
+				<div
+					class="row align-items-center">
+
+					{# <div class="col-lg-4 col-12">
+																																																																																																																																																																																																																																									<div class="copyright">
+																																																																																																																																																																																																																																										<p>Designed and Developed by<a href="{{devLink}}" rel="nofollow" target="_blank">GrayGrids</a>
+																																																																																																																																																																																																																																										</p>
+																																																																																																																																																																																																																																									</div>
+																																																																																																																																																																																																																																								</div> #}
+					<div class="col-lg-4 col-12">
+						<ul class="socila">
+							<li>
+								<span>Suivez nous:</span>
+							</li>
+							<li>
+								<a href="{{lienF}}">
+									<i class="lni lni-facebook-filled"></i>
+								</a>
+							</li>
+							<li>
+								<a href="{{lienF}}">
+									<i class="lni lni-twitter-original"></i>
+								</a>
+							</li>
+							<li>
+								<a href="{{lienF}}">
+									<i class="lni lni-instagram"></i>
+								</a>
+							</li>
+
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Footer Bottom -->
+</footer>
+<!--/ End Footer Area -->

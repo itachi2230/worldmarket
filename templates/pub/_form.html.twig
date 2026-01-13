@@ -1,0 +1,25 @@
+{{ form_start(form) }}
+<div class="container row" style="margin:2em;">
+	<div class="col-md-6">
+		{{form_label(form.lien)}}
+		{{ form_widget(form.lien) }}
+	</div>
+	<div class="col-md-6">
+		{{form_label(form.info)}}
+		{{ form_widget(form.info) }}
+	</div>
+	<div class="col-md-6">
+		{{form_label(form.image)}}
+		{{ form_widget(form.image) }}
+	</div>
+	<div class="col-md-3" style='margin-top:1em;'>
+		{{form_label(form.actif)}}
+		{{ form_widget(form.actif) }}
+	</div>
+	<div class="col-md-3" style='margin-top:1em;'>
+		{{form_label(form.type)}}
+		{{ form_widget(form.type) }}
+	</div>
+</div>
+<button class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+{{ form_end(form) }}

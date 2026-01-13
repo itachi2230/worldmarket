@@ -1,0 +1,38 @@
+{% extends 'basev.html.twig' %}
+{% block body %}
+	<div class="hero-small-banner style2 col-xs-12 col text-center bg-dark" style="margin-top:1em; padding-top:3em;padding-bottom:9em;">
+		<h2 style="color:white;margin:2em;">
+			<i class="lni lni-user"></i>
+			ADMIN</h2>
+		<a href="{{path('admin_client')}}" class='btn btn-light col-md-3' style="margin-bottom:1em;">Utilisateurs
+			<em class="text-success" style="font-weight:bold;font-size:1.5em;">{{nombreUser}}</em>
+		</a>
+
+		<div>
+			{# produit #}
+			<a href="{{path('app_produit_new')}}" class='btn btn-primary col-md-1'>
+				<i class="lni lni-plus"></i>
+				Ajouter</a>
+			<a href="{{path('app_produit_index')}}" class='btn btn-primary col-md-3'>Produits</a>
+			{# commandes #}
+			<a href="{{path('admin_facture')}}" class='btn btn-info col-4'>Commandes
+				<em class="text-light" style="font-weight:bold;font-size:1.5em;">{{nombreCom}}</em>
+			</a>
+
+		</div>
+		<div style="margin-top:3em;">
+			<a href="{{path('app_categorie_new')}}" class='btn btn-warning col-md-1'>
+				<i class="lni lni-plus"></i>
+				Ajouter</a>
+			<a href="{{path('app_categorie_index')}}" class='btn btn-warning col-md-3'>Categories</a>
+
+			<a href="{{path('app_pub_new')}}" class='btn btn-danger col-md-1'>
+				<i class="lni lni-plus"></i>
+				Ajouter</a>
+			<a href="{{path('app_pub_index')}}" class='btn btn-danger col-md-3'>Pubs</a>
+			{# <a href="" class='btn btn-info col-4'>Commandes</a> #}
+
+		</div>
+		<div style="margin-top:3em;"></div>
+	</div>
+{% endblock %}

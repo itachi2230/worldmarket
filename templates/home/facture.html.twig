@@ -1,0 +1,146 @@
+{% extends 'baseb.html.twig' %}
+{% block body %}
+	<div class="" style="margin-top:4em">
+		{% set total = 0 %}
+		<div class="container text-center ">
+			<div class="container-fluid row text-center">
+				<h5 style='margin-bottom:1em;'>
+					<em class="lni lni-cart"></em>
+					Panier</h5>
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Produit</th>
+							<th>Prix</th>
+							<th>Quantité</th>
+							<th>Total</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for element in panier %}
+							{% set tot1 = element[1] * (element[0].prixARreduction == null ? element[0].prix : element[0].prix - element[0].prix * element[0].prixARreduction / 100) %}
+							{% set total = total + tot1 %}
+							<tr>
+								<td>{{element[0].nom}}</td>
+								<td>{{(element[0].prixARreduction == null ? element[0].prix : element[0].prix - element[0].prix * element[0].prixARreduction / 100)}}
+									FCFA</td>
+								<td>{{element[1]}}</td>
+								<td>{{tot1}}
+									FCFA</td>
+								<td>
+									<a href="{{path('app_panier_add',{id:element[0].id,quantite:1})}}" class='btn btn-primary'>+</a>
+									<a href="{{path('app_panier_add',{id:element[0].id,quantite:-1})}}" class='btn btn-warning'>-</a>
+									<a href="{{path('app_panier_del',{id:element[0].id})}}" class='btn btn-danger'>Supprimer</a>
+								</td>
+							</tr>
+						{% else %}
+							<tr>
+								<td colspan="5">Votre panier est vide !</td>
+							</tr>
+							{# <div class="col-3 col-md-2" style="margin:0.5em;">
+																																																																																																																																																																																																																																																																																																<img src="{{images_dir}}/{{element[0].images[0].nom}}" alt="">
+																																																																																																																																																																																																																																																																																																<h6>{{element[0].nom}}</h6>
+																																																																																																																																																																																																																																																																																																{% set tot1 = element[1] * (element[0].prixARreduction == null ? element[0].prix : element[0].prix - element[0].prix * element[0].prixARreduction / 100) %}
+																																																																																																																																																																																																																																																																																																{% set total = total + tot1 %}
+																																																																																																																																																																																																																																																																																																<span>{{element[1]}}X -->
+																																																																																																																																																																																																																																																																																																	{{tot1}}
+																																																																																																																																																																																																																																																																																																	FCFA
+																																																																																																																																																																																																																																																																																																</span><br>
+																																																																																																																																																																																																																																																																																																<a href="{{path('app_panier_del',{id:element[0].id})}}" class="btn lni lni-close text-danger"></a>
+																																																																																																																																																																																																																																																																																																<a href="{{path('app_panier_del',{id:element[0].id})}}" class="lni lni-plus text-danger"></a>
+																																																																																																																																																																																																																																																																																															</div> #}
+						{% endfor %}
+					</tbody>
+					<tfoot>
+						{% if panier|length != 0 %}
+							<tr>
+								<td colspan='3'>Total</td>
+								<td>{{total}}
+									FCFA</td>
+								<td>
+									<a href="{{path('app_panier_clear')}}" class='btn btn-danger'>Vider</a>
+								</td>
+							</tr>
+						{% endif %}
+
+					</tfoot>
+				</table>
+			</div>
+			{% if panier|length != 0 %}
+				<div class="text-center">
+					<h5 style="margin-top:2em">
+						<em class='lni lni-user'></em>
+						Informations client</h5>
+					{% if app.user %}
+						<form class="modal-body" action="{{path('app_commande')}}" method="post">
+							<div class="row">
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group">
+										<input type="text" name='prenom' placeholder="Prenom" value="{{app.user.prenom}}" class="form-control"/>
+									</div>
+								</div>
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group"></div>
+									<input type="text" name='nom' placeholder="Nom" value="{{app.user.nom}}" class="form-control"/>
+
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group"></div>
+									<input type="text" name='adresse' placeholder="Adresse(ex:bamako,golf,face station total)" value="{{app.user.adresse}}" class="form-control"/>
+
+								</div>
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group"></div>
+									<input type="text" name='numero' placeholder="Numero de telephone" value="{{app.user.userName}}" class="form-control"/>
+
+								</div>
+							</div>
+							<div class="form-group"></div>
+
+						</div>
+						<div class="modal-footer button">
+							<button type="submit" class="btn" {% if total == 0 %} disabled {% endif %}>Valider l'achat
+								{{total}}
+								FCFA</button>
+						</form>
+					{% else %}
+						<form class="modal-body" action="{{path('app_commande')}}" method="post">
+							<div class="row">
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group">
+										<input type="text" name="prenom" placeholder="Prenom" class="form-control"/>
+									</div>
+								</div>
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group"></div>
+									<input type="text" placeholder="Nom" name="nom" class="form-control"/>
+
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group"></div>
+									<input type="text" name="adresse" placeholder="Adresse(ex:bamako,golf,face station total)" class="form-control"/>
+
+								</div>
+								<div class="col-sm-6" style='margin-bottom:1em'>
+									<div class="form-group"></div>
+									<input type="text" name="numero" placeholder="Numero de telephone" class="form-control"/>
+
+								</div>
+							</div>
+							<div class="form-group"></div>
+
+						</div>
+						<div class="modal-footer button">
+							<button type="submit" class="btn">Valider l'achat</button>
+						</form>
+					{% endif %}
+				</div>
+			{% endif %}
+		</div>
+	</div>
+{% endblock %}

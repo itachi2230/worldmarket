@@ -1,0 +1,150 @@
+{% extends 'baseb.html.twig' %}
+{% block body %}
+	<!-- Start Item Details -->
+	<section class="item-details section">
+		<div class="container">
+			<div class="top-area">
+				<div class="row align-items-center">
+					<div class="col-lg-6 col-md-12 col-12">
+						<div class="product-images">
+							<main id="gallery">
+								<div class="main-img">
+									<img src="{{images_dir}}/{{produit.images[0].nom}}" id="current" alt="#">
+								</div>
+								<div class="images">
+									{% for image in produit.images %}
+										<img src="{{images_dir}}/{{image.nom}}" class="img" alt="#">
+									{% endfor %}
+								</div>
+							</main>
+						</div>
+					</div>
+					<div class="col-lg-6 col-md-12 col-12">
+						<div class="product-info">
+							<h2 class="title">{{produit.nom}}</h2>
+							<p class="category">
+								<i class="lni lni-tag"></i>
+								Catégorie:<a href="javascript:void(0)">
+									{{produit.categorie.nom}}
+								</a>
+							</p>
+							{% if produit.prixARreduction != null %}
+								<h3 class="price">{% set prix2 = produit.prix - produit.prixARreduction * produit.prix / 100 %}{{prix2}}
+									FCFA<span>{{produit.prix}}</span>
+								{% else %}
+									<h3 class="price">{{produit.prixARreduction}}
+									{% endif %}
+								</h3>
+								<p class="info-text">
+									{{produit.description|raw}}</p>
+								<form action="" method="post">
+									<div class="row">
+										<div class="col-lg-4 col-md-4 col-12">
+											<div class="form-group color-option">
+												<label class="title-label" for="size">Couleur</label>
+												<div class="single-checkbox checkbox-style-1">
+													<input type="checkbox" id="checkbox-1" checked>
+													<label for="checkbox-1">
+														<span></span>
+													</label>
+												</div>
+												<div class="single-checkbox checkbox-style-2">
+													<input type="checkbox" id="checkbox-2">
+													<label for="checkbox-2">
+														<span></span>
+													</label>
+												</div>
+												<div class="single-checkbox checkbox-style-3">
+													<input type="checkbox" id="checkbox-3">
+													<label for="checkbox-3">
+														<span></span>
+													</label>
+												</div>
+												<div class="single-checkbox checkbox-style-4">
+													<input type="checkbox" id="checkbox-4">
+													<label for="checkbox-4">
+														<span></span>
+													</label>
+												</div>
+											</div>
+										</div>
+										{# <div class="col-lg-4 col-md-4 col-12">
+																					<div class="form-group quantity">
+																						<label for="color">Quantitée</label>
+																						<select class="form-control">
+																							<option>1</option>
+																							<option>2</option>
+																							<option>3</option>
+																							<option>4</option>
+																							<option>5</option>
+																							<option>6</option>
+																							<option>7</option>
+																							<option>8</option>
+																							<option>9</option>
+																							<option>10</option>
+																							<option>11</option>
+																							<option>12</option>
+																							<option>13</option>
+																							<option>14</option>
+																							<option>15</option>
+																							<option>16</option>
+																							<option>17</option>
+																							<option>18</option>
+																							<option>19</option>
+																							<option>20</option>
+																							<option>21</option>
+																							<option>22</option>
+																							<option>23</option>
+																							<option>24</option>
+																							<option>25</option>
+																						</select>
+																					</div>
+																				</div> #}
+									</div>
+									<div class="bottom-content">
+										<div class="row align-items-end">
+											<div class="col-lg-4 col-md-4 col-12">
+												<div class="button wish-button">
+													<a class="btn text-light" href="{{path('app_panier_add',{id:produit.id,quantite:1})}}">
+														<i class="lni lni-cart"></i>
+														Ajouter au panier</a>
+												</div>
+											</div>
+											{# <div class="col-lg-4 col-md-4 col-12">
+																																		<div class="button cart-button">
+																																			<button type="submit" class="btn" style="width: 100%;">
+																																				<em class="lni "></em>Acheter</button>
+																																		</div>
+																																	</div> #}
+
+
+										</div>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End Item Details -->
+	{% endblock %}
+	{% block javascript %}
+		<script type="text/javascript">
+			const current = document.getElementById("current");
+const opacity = 0.6;
+const imgs = document.querySelectorAll(".img");
+imgs.forEach(img => {
+img.addEventListener("click", (e) => { // reset opacity
+imgs.forEach(img => {
+img.style.opacity = 1;
+});
+current.src = e.target.src;
+// adding class
+// current.classList.add("fade-in");
+// opacity
+e.target.style.opacity = opacity;
+});
+});
+		</script>
+	{% endblock %}

@@ -1,4 +1,47 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+<div class="container row" style="margin:2em;">
+	<div class="col-md-6">
+		{{form_label(form.nom)}}
+		{{ form_widget(form.nom) }}
+	</div>
+	<div class="col-md-6">
+		{{form_label(form.categorie)}}
+		{{ form_widget(form.categorie) }}
+	</div>
+	<div class="col-md-6">
+		{{form_label(form.prix)}}
+		{{ form_widget(form.prix) }}
+	</div>
+	<div class="col-md-6">
+		{{form_label(form.prixARreduction)}}
+		{{ form_widget(form.prixARreduction) }}
+	</div>
+	<div class="col-md-6">
+		{{form_label(form.description)}}
+		{{ form_widget(form.description) }}
+	</div>
+	<div class="col-md-3">
+		{{form_label(form.dispo)}}
+		{{ form_widget(form.dispo) }}
+	</div>
+	<div class="col-md-3">
+		{{form_label(form.images)}}
+		{{ form_widget(form.images) }}
+	</div>
+</div>
+<button class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
 {{ form_end(form) }}
+{% if app.request.attributes.get('_route')=="app_produit_edit" %}
+	<div>
+		<h3 class="text-center" style="margin:1em;">Images</h3>
+		<div class="text-center">
+			{% for image in produit.images %}
+				<div class="col-md-6" style="margin:0.3em;">
+					<a href="{{path('app_image_delete',{id:image.id})}}" class="btn btn-danger btn-xs">Supprimer</a>
+					<img src="{{images_dir}}/{{image.nom}}" class="img img-fluid" width="50%" height="50%" alt="">
+				</div>
+
+			{% endfor %}
+		</div>
+	</div>
+{% endif %}

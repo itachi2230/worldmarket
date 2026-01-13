@@ -1,0 +1,54 @@
+{% extends "baseb.html.twig" %}
+{% block title %}About
+{% endblock %}
+
+{% block body %}
+	<!-- Start Shipping Info -->
+	<section class="shipping-info">
+		<div class="container">
+			<ul>
+				<!-- Free Shipping -->
+				<li>
+					<div class="media-icon">
+						<i class="lni lni-envelope"></i>
+					</div>
+					<div class="media-body">
+						<h5>Notre boite mail</h5>
+						<span>{{mail1}}</span>
+					</div>
+				</li>
+				<!-- Money Return -->
+				<li>
+					<div class="media-icon">
+						<i class="lni lni-phone"></i>
+					</div>
+					<div class="media-body">
+						<h5>Appel ou Whatsapp.</h5>
+						<span>{{tel1}}.</span>
+					</div>
+				</li>
+				<!-- Support 24/7 -->
+				<li>
+					<div class="media-icon">
+						<i class="lni lni-map"></i>
+					</div>
+					<div class="media-body">
+						<h5>Adresse physique.</h5>
+						<span>{{adressMap}}.</span>
+					</div>
+				</li>
+				<!-- Safe Payment -->
+				<li>
+					<div class="media-icon">
+						<i class="lni lni-reload"></i>
+					</div>
+					<div class="media-body">
+						<h5>Contactez nous on vous attend.</h5>
+						<span>.</span>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</section>
+	<!-- End Shipping Info -->
+{% endblock %}

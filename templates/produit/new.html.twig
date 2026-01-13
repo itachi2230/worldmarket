@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Produit{% endblock %}
+{% block title %}New Produit
+{% endblock %}
 
 {% block body %}
-    <h1>Create new Produit</h1>
+	<div class="text-center">
+		<h3>Ajouter un produit</h3>
 
-    {{ include('produit/_form.html.twig') }}
-
-    <a href="{{ path('app_produit_index') }}">back to list</a>
+		{{ include('produit/_form.html.twig') }}
+	</div>
+	<a href="{{ path('app_produit_index') }}" class="btn btn-dark">retour</a>
 {% endblock %}

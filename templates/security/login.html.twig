@@ -1,0 +1,47 @@
+{% extends 'basev.html.twig' %}
+{% block body %}
+	<div class="hero-small-banner style2 col-xs-12 col text-center bg-light" style="margin-top:1em; padding-top:3em;padding-bottom:9em;">
+		{% for message in app.flashes %}
+			<div class="alert alert-success">{{message[0]}}</div>
+		{% endfor %}
+		<h3 style="color:blue;margin:2em;">
+			<i class="lni lni-user"></i>
+			Se connecter</h3>
+		<!-- Review Modal -->
+		<form class=" review-modal" id="" method="post" tabindex="-1" aria-labelledby="">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="lni lni-user" id="exampleModalLabel"></h5>
+						<button type="button" class="" data-bs-dismiss="modal" aria-label=""></button>
+					</div>
+					<div class="modal-body">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="form-group">
+									<label for="review-name">Numero</label>
+									<input class="form-control" type="text" id="review-name" name="_username" required>
+								</div>
+							</div>
+							<div class="col-sm-6">
+								<div class="form-group">
+									<label for="review-email">Mot de passe</label>
+									<input class="form-control" type="password" id="review-email" name="_password" required>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="button " style="margin-bottom:2em;">
+						<button type="submit" class="btn">Se connecter</button>
+					</div>
+					<p>Vous n'avez pas de compte ?
+						<a href="{{path('app_signin')}}">S'incrire</a>
+					</p>
+				</div>
+			</div>
+		</form>
+		<!-- End Review Modal -->
+		<em style="text-size:4em;">Si vous avez fait une commande dans le passé , un compte vous a été automatiquement créé et le mot de passe est le même que le numero.</em>
+
+	</div>
+{% endblock %}

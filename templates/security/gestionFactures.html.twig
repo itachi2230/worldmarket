@@ -1,0 +1,90 @@
+{% extends 'basev.html.twig' %}
+{% block body %}
+	<div class=" style2 col-xs-12 text-center bg-light" style="margin-top:1em; padding-top:3em;padding-bottom:9em;">
+		<h2 style="color:black;margin:2em;">
+			<i class="lni lni-user"></i>
+			ADMIN-Commandes</h2>
+		<form action="" class="form text-center" method="POST">
+			<div class="row" style="margin-bottom:2em;margin-left:2em;">
+				<div class=" col-3">
+					<select name="selection" class="form-control">
+						<option selected value="numero">par numero de facture</option>
+						<option value="username">par numero du client</option>
+						{# <option value="nom">par nom du client</option>
+																																																																																																																																																																																																																																																																																																																																																																																																																								<option value="prenom">par prenom du client</option> #}
+						<option value="date">par date</option>
+					</select>
+				</div>
+				<div class="form-group col-5">
+					<input class="form-control" name='numero' placeholder="........" type="text" required/>
+				</div>
+				<div class="col-1">
+					<button type="submit" class="btn btn-lg btn-info lni lni-search"></button>
+				</div>
+				<div class="col-1">
+					<a href="{{path('admin_facture2',{selection:'nt'})}}" class="btn btn-lg btn-info lni">
+						non traités</a>
+				</div>
+				<div class="col-2">
+					<a href="{{path('admin_facture')}}" class="btn btn-lg btn-info lni">
+						Tout afficher</a>
+				</div>
+			</div>
+
+		</form>
+	</a>
+	<table class="table text-dark">
+		<thead>
+			<tr>
+				<td>n°</td>
+				<td>Nom client</td>
+				<td>Adresse client</td>
+				<td>Produits</td>
+				<td>montant</td>
+				<td>Date</td>
+				<td>Etat</td>
+				<td>Action</td>
+			</tr>
+		</thead>
+		<tbody>
+			{% for facture in factures %}
+				<tr>
+					<td>{{facture.id}}</td>
+					<td>{{facture.user.prenom}}
+						{{facture.user.nom}}</td>
+					<td>{{facture.user.adresse}}<br>{{facture.user.username}}<br>{{facture.user.email}}</td>
+					<td>
+						{% for epan in facture.panier %}
+
+							<a href="{{path('app_achat',{id:epan.produit.id} )}}">{{epan.quantite}}
+								{{epan.produit.nom}}</a><br>
+						{% endfor %}
+					</td>
+					<td>{{facture.getMontant()}}
+						Fcfa</td>
+					<td>{{facture.createdAt|date}}</td>
+
+
+					{% if facture.etat != "Terminé"  %}
+						<td class="bg-warning">{{facture.etat}}</td>
+						<td>
+							<a href="{{path('traitementFac',{id:facture.id,process:1})}}" class='btn btn-primary'>Valider</a>
+						</td>
+					{% else %}
+						<td class="bg-success">{{facture.etat}}</td>
+						<td>
+							<a href="{{path('traitementFac',{id:facture.id,process: -1})}}" class='btn btn-dark'>Annuler</a>
+						</td>
+					{% endif %}
+
+
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="6">Aucune correspondance.</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	<div style="margin-top:3em;"></div>
+</div>{% endblock %}

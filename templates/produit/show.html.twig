@@ -1,42 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Produit{% endblock %}
+{% block title %}Produit
+{% endblock %}
 
 {% block body %}
-    <h1>Produit</h1>
+	<h3 class="text-center">Produit</h3>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ produit.id }}</td>
-            </tr>
-            <tr>
-                <th>Nom</th>
-                <td>{{ produit.nom }}</td>
-            </tr>
-            <tr>
-                <th>Description</th>
-                <td>{{ produit.description }}</td>
-            </tr>
-            <tr>
-                <th>Prix</th>
-                <td>{{ produit.prix }}</td>
-            </tr>
-            <tr>
-                <th>PrixARreduction</th>
-                <td>{{ produit.prixARreduction }}</td>
-            </tr>
-            <tr>
-                <th>Dispo</th>
-                <td>{{ produit.dispo }}</td>
-            </tr>
-        </tbody>
-    </table>
+	<table class="table">
+		<tbody>
+			<tr>
+				<th>Id</th>
+				<td>{{ produit.id }}</td>
+			</tr>
+			<tr>
+				<th>Nom</th>
+				<td>{{ produit.nom }}</td>
+			</tr>
+			<tr>
+				<th>Description</th>
+				<td>{{ produit.description }}</td>
+			</tr>
+			<tr>
+				<th>Prix</th>
+				<td>{{ produit.prix }}</td>
+			</tr>
+			<tr>
+				<th>Reduction</th>
+				<td>{{ produit.prixARreduction }}</td>
+			</tr>
+			<tr>
+				<th>Dispo</th>
+				<td>{{ produit.dispo }}</td>
+			</tr>
+		</tbody>
+	</table>
+	<div>
+		<h3 class="text-center" style="margin:1em;">Images</h3>
+		<div class="text-center">
+			{% for image in produit.images %}
+				<img src="{{images_dir}}/{{image.nom}}" class="img img-fluid col-md-5" alt="">
 
-    <a href="{{ path('app_produit_index') }}">back to list</a>
+			{% endfor %}
+		</div>
+	</div>
+	<a href="{{ path('app_produit_index') }}" class="btn btn-dark" style="margin-bottom:1em;">retour</a>
 
-    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">edit</a>
 
-    {{ include('produit/_delete_form.html.twig') }}
+	{{ include('produit/_delete_form.html.twig') }}
 {% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'baseb.html.twig' %}
+{% block body %}
+	<div class="hero-small-banner style2 col-xs-12 col text-center bg-light" style="margin-top:1em; padding-top:3em;padding-bottom:9em;">
+		<div>
+			<h3>Mes commandes</h3>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Date</th>
+						<th>Montant</th>
+						<th>Produits</th>
+						<th>Etat</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for commande in commandes %}
+						<tr>
+							<td>{{commande.createdAt|date}}</td>
+							<td>{{ commande.getMontant()}}
+								FCFA</td>
+							<td>{{commande.getProduits()|raw}}</td>
+							<td>{{commande.etat}}</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+
+		<h3 style="color:blue;margin:2em;">
+			<i class="lni lni-user"></i>
+			Profile</h3>
+		<!-- Review Modal -->
+		<div class=" review-modal" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="lni lni-user" id="exampleModalLabel"></h5>
+						<button type="button" class="" data-bs-dismiss="modal" aria-label=""></button>
+					</div>
+					{{ form_start(form) }}
+					<div class="modal-body">
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="form-group">
+									{{ form_row(form.nom) }}
+								</div>
+							</div>
+							<div class="col-sm-6">
+								<div class="form-group">
+									{{ form_row(form.prenom) }}
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="form-group">
+									{{ form_row(form.userName) }}
+								</div>
+							</div>
+							<div class="col-sm-6">
+								<div class="form-group">
+									{{ form_row(form.adresse) }}
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							{{ form_row(form.email) }}
+						</div>
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="form-group">
+									{{ form_row(form.password) }}
+								</div>
+							</div>
+							<div class="col-sm-6">
+								<div class="form-group">
+									{{ form_row(form.confirmPassword) }}
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer button">
+						<button type="submit" class="btn">Modifier</button>
+					</div>
+					{{ form_end(form) }}
+
+				</div>
+			</div>
+		</div>
+		<!-- End Review Modal -->
+
+	</div>
+{% endblock %}

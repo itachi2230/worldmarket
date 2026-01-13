@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Pub
+{% endblock %}
+
+{% block body %}
+	<div class="text-center">
+		<h3 style="margin-top:2em">Modifier une pub</h3>
+
+		{{ include('pub/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+	</div>
+
+	<a class="btn btn-dark" style="margin-bottom:1em;" href="{{ path('app_pub_index') }}">back to list</a>
+
+	{{ include('pub/_delete_form.html.twig') }}
+{% endblock %}

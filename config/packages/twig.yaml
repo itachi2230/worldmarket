@@ -1,13 +1,15 @@
 twig:
     default_path: "%kernel.project_dir%/templates"
     globals:
-        lien: "http://127.0.0.1:8585/public/"
-        titreSite: "Sukukura"
+        lien: "https://fxdataedge.com/worldmarket/public/"
+        titreSite: "World Market"
         tel1: "(+223) 00 00 00 00"
         lienF: ""
         lienT: ""
         lienI: ""
-        mail1: "support@dyalon.com"
+        mail1: "support@worldmarket.com"
+        images_dir: "https://fxdataedge.com/worldmarket/public/ups"
+        adressMap: "Baco djicoroni/Bamako/Mali"
 
 when@test:
     twig:

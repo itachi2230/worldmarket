@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pub index
+{% endblock %}
+
+{% block body %}
+	<h1 class="text-center">
+		Pubs
+	</h1>
+	<a href="{{ path('app_pub_new') }}" class="btn btn-primary">
+		<em class="lni lni-plus"></em>
+		Ajouter</a>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Id</th>
+				<th>Lien</th>
+				<th>CreatedAt</th>
+				<th>Type</th>
+				<th>actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for pub in pubs %}
+				<tr>
+					<td>{{ pub.id }}</td>
+					<td>{{ pub.lien }}</td>
+					<td>{{ pub.createdAt ? pub.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+					<td>{{ pub.type }}</td>
+					<td>
+						<a href="{{ path('app_pub_show', {'id': pub.id}) }}">
+							<em class="lni lni-eye"></em>
+							Afficher</a>
+						<a href="{{ path('app_pub_edit', {'id': pub.id}) }}" class="btn btn-warning">Modifier</a>
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="5">Aucun produit dans la base</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+
+	<a href="{{ path('app_pub_new') }}" class="btn btn-primary">
+		<em class="lni lni-plus"></em>
+		Ajouter</a>
+{% endblock %}

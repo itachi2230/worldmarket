@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+	{% include("home/_head.html.twig")%}
+	<body>
+		{% include("home/_header.html.twig")%}
+		<!-- Start Breadcrumbs -->
+		<div class="breadcrumbs">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-lg-6 col-md-6 col-12">
+						<div class="breadcrumbs-content">
+							<h1 class="page-title">{{bread}}</h1>
+						</div>
+					</div>
+					<div class="col-lg-6 col-md-6 col-12">
+						<ul class="breadcrumb-nav">
+							<li>
+								<a href="{{path('app_home')}}">
+									<i class="lni lni-home"></i>
+									Accueil</a>
+							</li>
+							<li>{{bread}}</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Breadcrumbs -->
+		{% block body %}{% endblock %}
+
+
+		{% include "home/footer.html.twig" %}
+		<!-- ========================= scroll-top ========================= -->
+		<a href="#" class="scroll-top">
+			<i class="lni lni-chevron-up"></i>
+		</a>
+
+		<!-- ========================= JS here ========================= -->
+		<script src="{{lien}}assets/js/bootstrap.min.js"></script>
+		<script src="{{lien}}assets/js/tiny-slider.js"></script>
+		<script src="{{lien}}assets/js/glightbox.min.js"></script>
+		<script src="{{lien}}assets/js/main.js"></script>
+		<script type="text/javascript">
+			// ========= Hero Slider
+tns({
+container: '.hero-slider',
+slideBy: 'page',
+autoplay: true,
+autoplayButtonOutput: false,
+mouseDrag: true,
+gutter: 0,
+items: 1,
+nav: false,
+controls: true,
+controlsText: ['<i class="lni lni-chevron-left"></i>', '<i class="lni lni-chevron-right"></i>']
+});
+
+// ======== Brand Slider
+tns({
+container: '.brands-logo-carousel',
+autoplay: true,
+autoplayButtonOutput: false,
+mouseDrag: true,
+gutter: 15,
+nav: false,
+controls: false,
+responsive: {
+0: {
+items: 1
+},
+540: {
+items: 3
+},
+768: {
+items: 5
+},
+992: {
+items: 6
+}
+}
+});
+		</script>
+		{% block javascript %}{% endblock %}
+	</body>
+</html>

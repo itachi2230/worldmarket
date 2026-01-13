@@ -1,4 +1,15 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
-{{ form_end(form) }}
+<div class="container row" style="margin:2em;">
+	<div class="col-md-6">
+		<label class="form-label">Nom</label>
+		{{ form_widget(form.nom) }}
+	</div>
+	<div class="col-md-6">
+		<label class="form-label">Description</label>
+		{{ form_widget(form.description) }}
+	</div>
+</div>
+
+
+<button class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+{{ form_end(form) }}</div>
